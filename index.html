@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#060a16" />
+    <meta name="description" content="See the sun rise and set anywhere on Earth, on any day." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101838'/%3E%3Cpath d='M6 21a10 10 0 0 1 20 0z' fill='%23ffc46b'/%3E%3C/svg%3E" />
+    <title>Suns up</title>
+  </head>
+  <body>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <canvas id="lines" aria-hidden="true"></canvas>
+    <div id="scrim"></div>
+
+    <header>
+      <strong class="brand">Suns up</strong>
+      <div class="views" role="group" data-l="views">
+        <button data-view="0" data-t="space">Space</button><button data-view="1" data-t="horizon">Horizon</button>
+      </div>
+      <form id="find" role="search" autocomplete="off">
+        <input id="query" type="search" data-l="add"
+          role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" />
+        <button type="button" id="mine" data-t="mine">My location</button>
+        <ul id="hits" role="listbox" hidden></ul>
+      </form>
+      <button id="lang" data-t="other">Svenska</button>
+    </header>
+
+    <main>
+      <h1 id="name"></h1>
+      <label class="date"><span id="date"></span><input type="date" id="picker" data-l="pick" /></label>
+      <div id="times"></div>
+      <p id="length"></p>
+      <p id="change"></p>
+      <p id="versus"></p>
+      <p id="check" role="status"></p>
+    </main>
+    <p id="toast" role="status"></p>
+
+    <footer>
+      <nav data-l="jumps">
+        <button data-play="day">Play the day</button>
+        <button data-play="year">Play the year</button>
+        <span class="gap"></span>
+        <button data-jump="now" data-t="now">Now</button>
+        <button data-jump="2" data-t="march">March equinox</button>
+        <button data-jump="5" data-t="june">June solstice</button>
+        <button data-jump="8" data-t="september">September equinox</button>
+        <button data-jump="11" data-t="december">December solstice</button>
+      </nav>
+      <div id="calendar" tabindex="0" role="slider" data-l="calendar">
+        <div id="rows"></div>
+        <canvas id="axis"></canvas>
+        <div id="head"><b id="clock"></b></div>
+      </div>
+      <small class="credit"><span data-t="credit"></span> <a href="https://api.met.no/">MET Norway</a> · <span data-t="places"></span> <a href="https://www.geonames.org/">GeoNames</a> · <span data-t="images"></span></small>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
